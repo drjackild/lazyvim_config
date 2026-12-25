@@ -3,3 +3,4 @@
 -- Add any additional options here
 vim.o.conceallevel = 2
 vim.o.wrap = true
+vim.g.autoformat = false

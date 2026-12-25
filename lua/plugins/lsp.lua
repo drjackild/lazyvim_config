@@ -1,14 +1,4 @@
 return {
-  -- neodev
-  {
-    "folke/neodev.nvim",
-    opts = {
-      library = {
-        enabled = true,
-        plugins = true,
-      },
-    },
-  },
   -- neoconf
   {
     "folke/neoconf.nvim",

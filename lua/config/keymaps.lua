@@ -2,9 +2,11 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
-local opts = function(desc)
-  return { noremap = true, silent = false, desc = desc }
-end
+-- Manual save with formatting (works in Normal, Insert, and Visual modes)
+vim.keymap.set({ "i", "x", "n", "s" }, "<C-s>", function()
+  LazyVim.format({ force = true })
+  vim.cmd("write")
+end, { desc = "Format and Save File" })
 
 local ok, wk = pcall(require, "which-key")
 if ok then
