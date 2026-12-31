@@ -14,3 +14,29 @@ if ok then
     { "<leader>o", group = "Org" },
   })
 end
+
+-- Toggle a persistent floating terminal in the project root
+vim.keymap.set({ "n" }, "<leader>fl", function()
+  Snacks.terminal.toggle(nil, {
+    cwd = LazyVim.root(),
+    id = "float_term",
+    win = {
+      position = "float",
+      width = 0.85,
+      height = 0.80,
+      border = "rounded",
+    },
+  })
+end, { desc = "Terminal (Float, Root Dir)" })
+
+-- Toggle a persistent right-side terminal in the project root
+vim.keymap.set({ "n" }, "<leader>fs", function()
+  Snacks.terminal.toggle(nil, {
+    cwd = LazyVim.root(),
+    id = "side_term",
+    win = {
+      position = "right",
+      width = 0.35,
+    },
+  })
+end, { desc = "Terminal (Side, Root Dir)" })
